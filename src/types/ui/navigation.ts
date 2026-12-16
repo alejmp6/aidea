@@ -1,8 +1,9 @@
+import type { TaskCategoryId } from '@/types/domain/tool';
+
 export type AsyncStatus = 'idle' | 'loading' | 'success' | 'error';
 
-export type RootRouteParams = {
+export type RootStackParamList = {
   Home: undefined;
-  Advisor: undefined;
-  PromptRefiner: { initialPrompt?: string; toolId?: string } | undefined;
-  ToolDetail: { toolId: string };
+  ToolsList: { categoryId?: TaskCategoryId } | undefined;
+  About: undefined;
 };

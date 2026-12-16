@@ -1,13 +1,19 @@
 import React, { useState } from 'react';
 import { SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
+import { AppButton } from '@/components/AppButton';
 import { TaskCategoryCard } from '@/components/TaskCategoryCard';
 import type { TaskCategoryOption } from '@/constants/tasks';
 import { TASK_CATEGORIES } from '@/constants/tasks';
-import { palette, spacing, typography } from '@/theme/tokens';
+import { palette, radii, spacing, typography } from '@/theme/tokens';
+import type { TaskCategoryId } from '@/types/domain/tool';
+import type { RootStackParamList } from '@/types/ui/navigation';
 
-export function HomeScreen() {
-  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
+type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
+
+export function HomeScreen({ navigation }: Props) {
+  const [selectedCategoryId, setSelectedCategoryId] = useState<TaskCategoryId | null>(null);
 
   const handleSelectCategory = (category: TaskCategoryOption) => {
     setSelectedCategoryId((prev) => (prev === category.id ? null : category.id));
@@ -44,6 +50,28 @@ export function HomeScreen() {
             <Text style={styles.selectionValue}>{selectedCategory.label}</Text>
           </View>
         ) : null}
+
+        <View style={styles.actions}>
+          <AppButton
+            label={
+              selectedCategory
+                ? `Ver herramientas de ${selectedCategory.label}`
+                : 'Ver catálogo de herramientas'
+            }
+            onPress={() =>
+              navigation.navigate(
+                'ToolsList',
+                selectedCategoryId ? { categoryId: selectedCategoryId } : undefined
+              )
+            }
+          />
+
+          <AppButton
+            label="Acerca de Aidea"
+            variant="secondary"
+            onPress={() => navigation.navigate('About')}
+          />
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -81,7 +109,7 @@ const styles = StyleSheet.create({
   },
   selectionBanner: {
     backgroundColor: palette.surfaceMuted,
-    borderRadius: spacing.sm,
+    borderRadius: radii.sm,
     padding: spacing.md,
     gap: spacing.xs,
   },
@@ -92,5 +120,8 @@ const styles = StyleSheet.create({
   selectionValue: {
     ...typography.titleMd,
     color: palette.textPrimary,
+  },
+  actions: {
+    gap: spacing.sm,
   },
 });
