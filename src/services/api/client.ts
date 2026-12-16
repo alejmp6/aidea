@@ -1,4 +1,4 @@
-import type { ApiError, ApiResponse } from '@/types';
+import type { ApiError, ApiResponse } from '@/types/api/common';
 
 interface ApiConfig {
   baseUrl: string;

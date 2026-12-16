@@ -1,6 +1,6 @@
-import { INITIAL_AI_TOOLS } from '@/constants';
+import { INITIAL_AI_TOOLS } from '@/constants/catalog';
 import { apiRequest } from '@/services/api/client';
-import type { AITool, AdvisorAnswer, TaskCategoryId } from '@/types';
+import type { AITool, AdvisorAnswer, TaskCategoryId } from '@/types/domain/tool';
 
 export interface GetToolsParams {
   category?: TaskCategoryId;
@@ -23,7 +23,7 @@ export async function getTools(params: GetToolsParams = {}): Promise<AITool[]> {
     const response = await apiRequest<AITool[]>(path);
     return response.data;
   } catch {
-    return filterLocalTools(params);
+    return [...INITIAL_AI_TOOLS];
   }
 }
 
@@ -44,29 +44,6 @@ export async function recommendTools(answer: AdvisorAnswer): Promise<AITool[]> {
     });
     return response.data;
   } catch {
-    return INITIAL_AI_TOOLS.filter((tool) => {
-      const matchesCategory = tool.categories.includes(answer.taskCategory);
-      const matchesBudget =
-        answer.budgetPreference !== 'free-only' ||
-        tool.pricing === 'free' ||
-        tool.pricing === 'freemium';
-      const matchesLanguage = !answer.needsSpanishSupport || tool.supportsSpanish;
-      return matchesCategory && matchesBudget && matchesLanguage;
-    });
+    return [...INITIAL_AI_TOOLS];
   }
-}
-
-function filterLocalTools({ category, query }: GetToolsParams): AITool[] {
-  const normalizedQuery = query?.trim().toLowerCase();
-
-  return INITIAL_AI_TOOLS.filter((tool) => {
-    const matchesCategory = !category || tool.categories.includes(category);
-    const matchesQuery =
-      !normalizedQuery ||
-      tool.name.toLowerCase().includes(normalizedQuery) ||
-      tool.tagline.toLowerCase().includes(normalizedQuery) ||
-      tool.description.toLowerCase().includes(normalizedQuery);
-
-    return matchesCategory && matchesQuery;
-  });
 }

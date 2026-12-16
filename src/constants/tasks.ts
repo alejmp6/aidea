@@ -1,4 +1,4 @@
-import type { DifficultyLevel, PricingTier, TaskCategoryId } from '@/types';
+import type { DifficultyLevel, PricingTier, TaskCategoryId } from '@/types/domain/tool';
 
 export interface TaskCategoryOption {
   id: TaskCategoryId;

@@ -1,4 +1,4 @@
-import type { AITool } from '@/types';
+import type { AITool } from '@/types/domain/tool';
 
 export const INITIAL_AI_TOOLS: readonly AITool[] = [
   {
